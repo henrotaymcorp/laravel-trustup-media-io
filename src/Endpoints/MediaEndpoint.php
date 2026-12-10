@@ -31,6 +31,7 @@ class MediaEndpoint implements MediaEndpointContract
         $clientRequest->setVerb('POST')
             ->setUrl('/')
             ->setIsMultipart(true)
+            ->setTimeout((int) Package::getConfig('upload_timeout'))
             ->addData($this->storeRequestTransformer->toArray($request));
 
         /** @var StoreMediaResponseContract */
@@ -60,7 +61,9 @@ class MediaEndpoint implements MediaEndpointContract
 
         /** @var RequestContract */
         $clientRequest = app()->make(RequestContract::class);
-        $clientRequest->setVerb($verb)->setUrl($url);
+        $clientRequest->setVerb($verb)
+            ->setUrl($url)
+            ->setTimeout((int) Package::getConfig('read_timeout'));
 
         $attributes = $this->getRequestTransformer->toArray($request);
         $verb === 'GET'
