@@ -1,0 +1,4 @@
+[VERDICT: GO]
+
+## TL;DR
+Release-note comment valid.
