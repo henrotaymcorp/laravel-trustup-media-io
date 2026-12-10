@@ -2,21 +2,27 @@
 
 namespace Henrotaym\LaravelTrustupMediaIo\Resources\Responses\Media\_Private;
 
-use Illuminate\Http\Resources\Json\JsonResource;
 use Henrotaym\LaravelTrustupMediaIo\Contracts\Responses\Media\_Private\MediaResponseContract;
+use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+use JsonSerializable;
+use Override;
 
 abstract class MediaResponse extends JsonResource
 {
     /** @var MediaResponseContract */
     public $resource;
+
     /**
      * Transform the resource into an array.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @return array|\Illuminate\Contracts\Support\Arrayable|\JsonSerializable
+     * @param  Request  $request
+     * @return array|Arrayable|JsonSerializable
      */
+    #[Override]
     public function toArray($request)
     {
-        return $this->resource->toArray();   
+        return $this->resource->toArray();
     }
 }

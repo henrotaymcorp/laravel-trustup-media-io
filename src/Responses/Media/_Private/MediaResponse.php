@@ -1,21 +1,18 @@
 <?php
+
 namespace Henrotaym\LaravelTrustupMediaIo\Responses\Media\_Private;
 
-use Illuminate\Support\Collection;
 use Henrotaym\LaravelApiClient\Contracts\TryResponseContract;
 use Henrotaym\LaravelTrustupMediaIo\Contracts\Models\MediaContract;
-use Henrotaym\LaravelTrustupMediaIo\Contracts\Transformers\Models\MediaTransformerContract;
 use Henrotaym\LaravelTrustupMediaIo\Contracts\Responses\Media\_Private\MediaResponseContract;
+use Henrotaym\LaravelTrustupMediaIo\Contracts\Transformers\Models\MediaTransformerContract;
+use Illuminate\Support\Collection;
 
 abstract class MediaResponse implements MediaResponseContract
 {
     protected TryResponseContract $response;
-    protected MediaTransformerContract $transformer;
 
-    public function __construct(MediaTransformerContract $transformer)
-    {
-        $this->transformer = $transformer;
-    }
+    public function __construct(protected MediaTransformerContract $transformer) {}
 
     /** @var Collection<int, MediaContract> */
     protected Collection $media;
@@ -63,18 +60,17 @@ abstract class MediaResponse implements MediaResponseContract
 
     protected function parseResponse()
     {
-        if ($this->response->failed()):
+        if ($this->response->failed()) {
             return;
-        endif;
+        }
 
         $media = $this->response->response()->get(true)['data'] ?? null;
-        
-        if (!$media):
-            return;
-        endif;
 
-        $this->media = collect($media)->map(fn (array $rawMedia) => 
-            $this->transformer->fromArray($rawMedia)
+        if (! $media) {
+            return;
+        }
+
+        $this->media = collect($media)->map(fn (array $rawMedia) => $this->transformer->fromArray($rawMedia)
         );
     }
 

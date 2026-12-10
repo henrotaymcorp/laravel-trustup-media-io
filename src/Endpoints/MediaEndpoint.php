@@ -19,25 +19,7 @@ use Henrotaym\LaravelTrustupMediaIoCommon\Contracts\Transformers\Requests\Media\
 
 class MediaEndpoint implements MediaEndpointContract
 {
-    protected ClientContract $client;
-
-    protected GetMediaRequestTransformerContract $getRequestTransformer;
-
-    protected StoreMediaRequestTransformerContract $storeRequestTransformer;
-
-    protected DestroyMediaRequestTransformerContract $destroyRequestTransformer;
-
-    public function __construct(
-        ClientContract $client,
-        GetMediaRequestTransformerContract $getRequestTransformer,
-        StoreMediaRequestTransformerContract $storeRequestTransformer,
-        DestroyMediaRequestTransformerContract $destroyRequestTransformer,
-    ) {
-        $this->client = $client;
-        $this->getRequestTransformer = $getRequestTransformer;
-        $this->storeRequestTransformer = $storeRequestTransformer;
-        $this->destroyRequestTransformer = $destroyRequestTransformer;
-    }
+    public function __construct(protected ClientContract $client, protected GetMediaRequestTransformerContract $getRequestTransformer, protected StoreMediaRequestTransformerContract $storeRequestTransformer, protected DestroyMediaRequestTransformerContract $destroyRequestTransformer) {}
 
     public function store(StoreMediaRequestContract $request): StoreMediaResponseContract
     {

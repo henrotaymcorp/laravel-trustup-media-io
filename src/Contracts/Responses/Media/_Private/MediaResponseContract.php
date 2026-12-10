@@ -1,10 +1,11 @@
 <?php
+
 namespace Henrotaym\LaravelTrustupMediaIo\Contracts\Responses\Media\_Private;
 
 use Henrotaym\LaravelApiClient\Contracts\TryResponseContract;
-use Illuminate\Support\Collection;
 use Henrotaym\LaravelTrustupMediaIo\Contracts\Models\MediaContract;
 use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
 
 interface MediaResponseContract extends Arrayable
 {
@@ -21,6 +22,5 @@ interface MediaResponseContract extends Arrayable
 
     public function getFirstMedia(): ?MediaContract;
 
-    /** @return static */
     public function setResponse(TryResponseContract $response): MediaResponseContract;
 }

@@ -1,19 +1,15 @@
 <?php
+
 namespace Henrotaym\LaravelTrustupMediaIo\Transformers\Models;
 
 use Henrotaym\LaravelTrustupMediaIo\Contracts\Models\MediaContract;
-use Henrotaym\LaravelTrustupMediaIoCommon\Contracts\Models\ConversionContract;
 use Henrotaym\LaravelTrustupMediaIo\Contracts\Transformers\Models\MediaTransformerContract;
+use Henrotaym\LaravelTrustupMediaIoCommon\Contracts\Models\ConversionContract;
 use Henrotaym\LaravelTrustupMediaIoCommon\Contracts\Transformers\Models\ConversionTransformerContract;
 
 class MediaTransformer implements MediaTransformerContract
 {
-    protected ConversionTransformerContract $conversionTransformer;
-
-    public function __construct(ConversionTransformerContract $conversionTransformer)
-    {
-        $this->conversionTransformer = $conversionTransformer;
-    }
+    public function __construct(protected ConversionTransformerContract $conversionTransformer) {}
 
     public function fromArray(array $attributes): MediaContract
     {
@@ -24,8 +20,7 @@ class MediaTransformer implements MediaTransformerContract
             ->setCollection($attributes['collection'] ?? null)
             ->setConversions(
                 collect($attributes['conversions'] ?? [])
-                    ->map(fn (array $rawConversion)
-                        => $this->conversionTransformer->fromArray($rawConversion)
+                    ->map(fn (array $rawConversion) => $this->conversionTransformer->fromArray($rawConversion)
                     )
             )
             ->setCustomProperties($attributes['custom_properties'] ?? [])
@@ -43,22 +38,21 @@ class MediaTransformer implements MediaTransformerContract
     public function toArray(MediaContract $media): array
     {
         return [
-            'app_key' => $media->getAppKey(), 
-            'collection' => $media->getCollection(), 
+            'app_key' => $media->getAppKey(),
+            'collection' => $media->getCollection(),
             'conversions' => $media->getConversions()->map(
-                fn (ConversionContract $conversion) =>
-                    $this->conversionTransformer->toArray($conversion)
+                fn (ConversionContract $conversion) => $this->conversionTransformer->toArray($conversion)
             )->all(),
-            'custom_properties' => $media->getCustomProperties(), 
-            'id' => $media->getId(), 
-            'model_id' => $media->getModelId(), 
-            'model_type' => $media->getModelType(), 
-            'uuid' => $media->getUuid(), 
+            'custom_properties' => $media->getCustomProperties(),
+            'id' => $media->getId(),
+            'model_id' => $media->getModelId(),
+            'model_type' => $media->getModelType(),
+            'uuid' => $media->getUuid(),
             'url' => $media->getUrl(),
             'optimized' => $this->conversionTransformer->toArray($media->getOptimized()),
             'width' => $media->getWidth(),
-            "height" => $media->getHeight(),
-            "name" => $media->getName()
+            'height' => $media->getHeight(),
+            'name' => $media->getName(),
         ];
     }
 }
