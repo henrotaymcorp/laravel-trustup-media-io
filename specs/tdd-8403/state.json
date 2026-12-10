@@ -7,8 +7,8 @@
   },
   "spec_dir": "specs/tdd-8403",
   "created_at": "2026-12-10T13:32:53Z",
-  "updated_at": "2026-12-10T13:41:25Z",
-  "cursor": 1,
+  "updated_at": "2026-12-10T13:43:30Z",
+  "cursor": 4,
   "steps": [
     {
       "id": "expand-slices",
@@ -22,12 +22,12 @@
       "stage": "aggregate",
       "round": 1,
       "slice": "slice-01",
-      "status": "pending",
+      "status": "done",
       "checker_group_index": 2
     },
     {
       "id": "global-review",
-      "status": "pending",
+      "status": "skipped",
       "stage": "check",
       "round": 1,
       "skip_unless": {
@@ -36,7 +36,7 @@
     },
     {
       "id": "scope-route",
-      "status": "pending",
+      "status": "skipped",
       "stage": "produce",
       "round": 1,
       "skip_unless": {
@@ -50,8 +50,9 @@
     {
       "id": "quality-gate",
       "status": "pending",
-      "stage": "produce",
-      "round": 1
+      "stage": "aggregate",
+      "round": 1,
+      "checker_group_index": 1
     },
     {
       "id": "summary",
@@ -73,7 +74,8 @@
     }
   ],
   "sha_tracking": {
-    "sha_before_slice_slice-01": "16de60067342c912e02c7f487a46fddbcf7f7ef7"
+    "sha_before_slice_slice-01": "16de60067342c912e02c7f487a46fddbcf7f7ef7",
+    "sha_after_slice_slice-01": "88b66b8940c15b8379a3cb7859909401cd0df4c2"
   },
   "baseline": {
     "current_version": 1,
@@ -93,7 +95,8 @@
     "slice_count": 1
   },
   "phase_verdicts": {
-    "expand-slices": "GO"
+    "expand-slices": "GO",
+    "tdd-implement": "GO"
   },
   "user_validations": {},
   "rollbacks": []
