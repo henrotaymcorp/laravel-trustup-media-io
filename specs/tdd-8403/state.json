@@ -7,8 +7,8 @@
   },
   "spec_dir": "specs/tdd-8403",
   "created_at": "2026-12-10T13:32:53Z",
-  "updated_at": "2026-12-10T13:45:16Z",
-  "cursor": 6,
+  "updated_at": "2026-12-10T13:46:36Z",
+  "cursor": 8,
   "steps": [
     {
       "id": "expand-slices",
@@ -63,16 +63,17 @@
     },
     {
       "id": "changeset",
-      "status": "pending",
+      "status": "done",
       "stage": "aggregate",
       "round": 1,
       "checker_group_index": 1
     },
     {
       "id": "pr",
-      "status": "pending",
-      "stage": "produce",
-      "round": 1
+      "status": "done",
+      "stage": "aggregate",
+      "round": 1,
+      "checker_group_index": 1
     }
   ],
   "sha_tracking": {
@@ -100,7 +101,9 @@
     "expand-slices": "GO",
     "tdd-implement": "GO",
     "quality-gate": "GO",
-    "summary": "GO"
+    "summary": "GO",
+    "changeset": "GO",
+    "pr": "GO"
   },
   "user_validations": {},
   "rollbacks": []
