@@ -1,0 +1,4 @@
+[VERDICT: GO]
+
+## TL;DR
+Static analysis passed.

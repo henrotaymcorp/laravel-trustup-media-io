@@ -9,12 +9,7 @@ use Illuminate\Support\Collection;
 
 class MediaRelationLoadingCallback implements ExternalModelRelationLoadingCallbackContract
 {
-    protected MediaEndpointContract $endpoint;
-
-    public function __construct(MediaEndpointContract $endpoint)
-    {
-        $this->endpoint = $endpoint;
-    }
+    public function __construct(protected MediaEndpointContract $endpoint) {}
 
     public function load(Collection $identifiers): Collection
     {

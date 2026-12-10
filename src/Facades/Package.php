@@ -1,8 +1,9 @@
 <?php
+
 namespace Henrotaym\LaravelTrustupMediaIo\Facades;
 
-use Henrotaym\LaravelTrustupMediaIo\Package as Underlying;
 use Henrotaym\LaravelPackageVersioning\Facades\Abstracts\VersionablePackageFacade;
+use Henrotaym\LaravelTrustupMediaIo\Package as Underlying;
 
 class Package extends VersionablePackageFacade
 {

@@ -1,4 +1,5 @@
 <?php
+
 namespace Henrotaym\LaravelTrustupMediaIo\Contracts\Transformers\Models;
 
 use Henrotaym\LaravelTrustupMediaIo\Contracts\Models\MediaContract;

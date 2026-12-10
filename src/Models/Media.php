@@ -1,28 +1,38 @@
 <?php
+
 namespace Henrotaym\LaravelTrustupMediaIo\Models;
 
-use Illuminate\Support\Collection;
-use Illuminate\Contracts\Support\Arrayable;
 use Henrotaym\LaravelTrustupMediaIo\Contracts\Models\MediaContract;
-use Henrotaym\LaravelTrustupMediaIoCommon\Models\Traits\HasDimensions;
-use Henrotaym\LaravelTrustupMediaIoCommon\Contracts\Models\ConversionContract;
 use Henrotaym\LaravelTrustupMediaIo\Contracts\Transformers\Models\MediaTransformerContract;
+use Henrotaym\LaravelTrustupMediaIoCommon\Contracts\Models\ConversionContract;
+use Henrotaym\LaravelTrustupMediaIoCommon\Models\Traits\HasDimensions;
+use Illuminate\Support\Collection;
 
 class Media implements MediaContract
 {
     use HasDimensions;
 
     protected ?string $name = null;
+
     protected int $id;
+
     protected ?string $collection = null;
+
     protected ?string $appKey = null;
+
     protected string $uuid;
+
     protected string $modelType;
+
     protected string $modelId;
+
     protected string $url;
+
     /** @var Collection<int, ConversionContract> */
     protected Collection $conversions;
+
     protected array $customProperties = [];
+
     protected ConversionContract $optimized;
 
     public function getName(): ?string
@@ -101,7 +111,7 @@ class Media implements MediaContract
     }
 
     /**
-     * @param Collection<int, ConversionContract> $conversions
+     * @param  Collection<int, ConversionContract>  $conversions
      * @return static
      */
     public function setConversions(Collection $conversions): MediaContract
@@ -118,8 +128,7 @@ class Media implements MediaContract
 
     public function getConversion(string $name): ?ConversionContract
     {
-        return $this->getConversions()->first(fn(ConversionContract $conversion) =>
-            $conversion->getName() === $name
+        return $this->getConversions()->first(fn (ConversionContract $conversion) => $conversion->getName() === $name
         );
     }
 
@@ -140,7 +149,7 @@ class Media implements MediaContract
     {
         return count($this->customProperties) > 0;
     }
-    
+
     public function getCustomProperties(): array
     {
         return $this->customProperties;

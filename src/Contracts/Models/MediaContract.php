@@ -1,13 +1,14 @@
 <?php
+
 namespace Henrotaym\LaravelTrustupMediaIo\Contracts\Models;
 
 use Deegitalbe\LaravelTrustupIoExternalModelRelations\Contracts\Models\ExternalModelContract;
-use Illuminate\Support\Collection;
-use Henrotaym\LaravelTrustupMediaIoCommon\Contracts\Models\ConversionContract;
 use Henrotaym\LaravelTrustupMediaIoCommon\Contracts\Models\_Private\HasDimensionsContract;
+use Henrotaym\LaravelTrustupMediaIoCommon\Contracts\Models\ConversionContract;
 use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Support\Collection;
 
-interface MediaContract extends HasDimensionsContract, Arrayable, ExternalModelContract
+interface MediaContract extends Arrayable, ExternalModelContract, HasDimensionsContract
 {
     public function getName(): ?string;
 
@@ -15,19 +16,16 @@ interface MediaContract extends HasDimensionsContract, Arrayable, ExternalModelC
 
     public function getId(): int;
 
-    /** @return static */
     public function setId(int $id): MediaContract;
 
     public function getUrl(): string;
-    
-    /** @return static */
+
     public function setUrl(string $url): MediaContract;
-    
+
     public function getOptimized(): ConversionContract;
 
-    /** @return static */
     public function setOptimized(ConversionContract $optimized): MediaContract;
-    
+
     public function getUuid(): string;
 
     public function setUuid(string $uuid): MediaContract;
@@ -38,8 +36,7 @@ interface MediaContract extends HasDimensionsContract, Arrayable, ExternalModelC
     public function getConversions(): Collection;
 
     /**
-     * @param Collection<int, ConversionContract> $conversions
-     * @return static
+     * @param  Collection<int, ConversionContract>  $conversions
      */
     public function setConversions(Collection $conversions): MediaContract;
 
@@ -49,28 +46,23 @@ interface MediaContract extends HasDimensionsContract, Arrayable, ExternalModelC
 
     public function getCollection(): ?string;
 
-    /** @return static */
     public function setCollection(?string $collection): MediaContract;
 
     public function hasCustomProperties(): bool;
-    
+
     public function getCustomProperties(): array;
 
-    /** @return static */
     public function setCustomProperties(array $customProperties): MediaContract;
 
     public function getAppKey(): ?string;
 
-    /** @return static */
     public function setAppKey(?string $appKey): MediaContract;
 
     public function getModelType(): string;
 
-    /** @return static */
     public function setModelType(string $modelType): MediaContract;
 
     public function getModelId(): string;
 
-    /** @return static */
     public function setModelId(string $modelId): MediaContract;
 }

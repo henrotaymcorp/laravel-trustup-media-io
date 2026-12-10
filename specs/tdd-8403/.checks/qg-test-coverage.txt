@@ -1,0 +1,4 @@
+[VERDICT: GO]
+
+## TL;DR
+Coverage 100% on all files.

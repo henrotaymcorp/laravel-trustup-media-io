@@ -1,0 +1,4 @@
+[VERDICT: GO]
+
+## TL;DR
+N/A: OpenAPI sync does not apply to this package (D11). It serves no HTTP routes and has neither artisan nor l5-swagger; `./cli artisan l5-swagger:generate` exits 1 with "artisan: not found". The gate rests on lint, analyse, test-coverage and rector, all GO.

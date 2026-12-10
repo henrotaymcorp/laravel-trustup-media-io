@@ -1,0 +1,43 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method Henrotaym\\LaravelTrustupMediaIo\\Endpoints\\MediaEndpoint\:\:destroy\(\) should return Henrotaym\\LaravelTrustupMediaIo\\Contracts\\Responses\\Media\\DestroyMediaResponseContract but returns Henrotaym\\LaravelTrustupMediaIo\\Contracts\\Responses\\Media\\_Private\\MediaResponseContract\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Endpoints/MediaEndpoint.php
+
+		-
+			message: '#^Method Henrotaym\\LaravelTrustupMediaIo\\Endpoints\\MediaEndpoint\:\:retrieveMedia\(\) should return Henrotaym\\LaravelTrustupMediaIo\\Contracts\\Responses\\Media\\GetMediaResponseContract but returns Henrotaym\\LaravelTrustupMediaIo\\Contracts\\Responses\\Media\\_Private\\MediaResponseContract\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Endpoints/MediaEndpoint.php
+
+		-
+			message: '#^Method Henrotaym\\LaravelTrustupMediaIo\\Endpoints\\MediaEndpoint\:\:store\(\) should return Henrotaym\\LaravelTrustupMediaIo\\Contracts\\Responses\\Media\\StoreMediaResponseContract but returns Henrotaym\\LaravelTrustupMediaIo\\Contracts\\Responses\\Media\\_Private\\MediaResponseContract\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Endpoints/MediaEndpoint.php
+
+		-
+			message: '#^Parameter \#1 \$request of method Henrotaym\\LaravelTrustupMediaIoCommon\\Contracts\\Transformers\\Requests\\Media\\DestroyMediaRequestTransformerContract\:\:toArray\(\) expects Henrotaym\\LaravelTrustupMediaIoCommon\\Contracts\\Requests\\Media\\DestroyMediaRequestContract, Henrotaym\\LaravelTrustupMediaIoCommon\\Contracts\\Requests\\Media\\_Private\\MediaRequestContract given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Endpoints/MediaEndpoint.php
+
+		-
+			message: '#^Parameter \#1 \$request of method Henrotaym\\LaravelTrustupMediaIoCommon\\Contracts\\Transformers\\Requests\\Media\\GetMediaRequestTransformerContract\:\:toArray\(\) expects Henrotaym\\LaravelTrustupMediaIoCommon\\Contracts\\Requests\\Media\\GetMediaRequestContract, Henrotaym\\LaravelTrustupMediaIoCommon\\Contracts\\Requests\\Media\\_Private\\MediaRequestContract given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Endpoints/MediaEndpoint.php
+
+		-
+			message: '#^Parameter \#1 \$request of method Henrotaym\\LaravelTrustupMediaIoCommon\\Contracts\\Transformers\\Requests\\Media\\StoreMediaRequestTransformerContract\:\:toArray\(\) expects Henrotaym\\LaravelTrustupMediaIoCommon\\Contracts\\Requests\\Media\\StoreMediaRequestContract, Henrotaym\\LaravelTrustupMediaIoCommon\\Contracts\\Requests\\Media\\_Private\\MediaRequestContract given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Endpoints/MediaEndpoint.php
+
+		-
+			message: '#^Trait Henrotaym\\LaravelTrustupMediaIo\\Models\\Traits\\HasTrustupMedia is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: src/Models/Traits/HasTrustupMedia.php

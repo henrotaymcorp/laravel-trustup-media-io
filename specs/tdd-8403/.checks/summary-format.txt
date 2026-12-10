@@ -1,0 +1,4 @@
+[VERDICT: GO]
+
+## TL;DR
+Summary format valid.

@@ -8,7 +8,7 @@ fi
 
 if [ "$1" == "run" ]
     then
-        docker compose run --rm -it "${@:2}"
+        docker compose run --rm $([ -t 0 ] && echo -it || echo -T) "${@:2}"
     exit
 fi
 
@@ -20,7 +20,7 @@ fi
 
 if [ "$1" == "test" ]
     then
-        ./cli run cli ./vendor/bin/phpunit "${@:2}"
+        ./cli run cli ./scripts/test.sh "${@:2}"
     exit
 fi
 
@@ -44,7 +44,25 @@ fi
 
 if [ "$1" == "analyze" ]
     then
-        ./cli run cli ./vendor/bin/phpstan analyse ${@:2}
+        ./cli analyse ${@:2}
+    exit
+fi
+
+if [ "$1" == "lint" ]
+    then
+        ./cli run cli ./vendor/bin/pint "${@:2}"
+    exit
+fi
+
+if [ "$1" == "analyse" ]
+    then
+        ./cli run cli ./vendor/bin/phpstan analyse --memory-limit=1G "${@:2}"
+    exit
+fi
+
+if [ "$1" == "rector" ]
+    then
+        ./cli run cli ./vendor/bin/rector process "${@:2}"
     exit
 fi
 

@@ -18,9 +18,13 @@ composer require henrotaym/laravel-trustup-media-io
 ``` dotenv
 TRUSTUP_MEDIA_IO_URL=
 TRUSTUP_APP_KEY=
+TRUSTUP_MEDIA_IO_READ_TIMEOUT=
+TRUSTUP_MEDIA_IO_UPLOAD_TIMEOUT=
 
 TRUSTUP_SERVER_AUTHORIZATION=
 ```
+
+`TRUSTUP_MEDIA_IO_READ_TIMEOUT` (default 3) is the number of seconds a read or search waits for the media server. `TRUSTUP_MEDIA_IO_UPLOAD_TIMEOUT` (default 10) is the number of seconds an upload waits. Deletions have no limit set by this package. A value of 0 or an empty value means no limit.
 
 ### Prepare your models
 Here is a example where a post is having a single cover and multiple images.

@@ -1,4 +1,5 @@
 <?php
+
 namespace Henrotaym\LaravelTrustupMediaIo\Contracts\Models;
 
 use Deegitalbe\LaravelTrustupIoExternalModelRelations\Contracts\Models\ExternalModelRelatedModelContract;
@@ -32,17 +33,17 @@ interface HasTrustupMediaContract extends ExternalModelRelatedModelContract
     public function addTrustupMedia(StoreMediaRequestContract $media): StoreMediaResponseContract;
 
     /**
-     * Adding trustup media from a single resource. 
+     * Adding trustup media from a single resource.
      */
     public function addTrustupMediaFromResource(
         string|UploadedFile|StreamInterface $resource,
         string|MediaCollections|null $collection,
         bool $isUsingQueue = false
     ): StoreMediaResponseContract;
-    
-    /** 
+
+    /**
      * Adding trustup media from a resources collection.
-     * 
+     *
      * @param Collection<int, string|UploadedFile|StreamInterface> $resourceCollection */
     public function addTrustupMediaFromResourceCollection(
         Collection $resourceCollection,
@@ -64,12 +65,12 @@ interface HasTrustupMediaContract extends ExternalModelRelatedModelContract
      * Deleting trustup media using a customized request.
      */
     public function deleteTrustupMedia(DestroyMediaRequestContract $request): DestroyMediaResponseContract;
-    
+
     /**
      * Deleting trustup media matching given uuids collection.
      */
     public function deleteTrustupMediaByUuidCollection(Collection $mediaUuidCollection): DestroyMediaResponseContract;
-    
+
     /**
      * Deleting trustup media linked to given collection.
      */
@@ -77,19 +78,11 @@ interface HasTrustupMediaContract extends ExternalModelRelatedModelContract
 
     /**
      * Media relation based on stored media identifier.
-     * 
-     * @param string $idProperty
-     * @param string $name
-     * @return ExternalModelRelationContract
      */
-    public function hasOneTrustupMedia(string $idProperty, string $name = null): ExternalModelRelationContract;
+    public function hasOneTrustupMedia(string $idProperty, ?string $name = null): ExternalModelRelationContract;
 
     /**
      * Media relation based on stored media identifiers.
-     * 
-     * @param string $idsProperty
-     * @param string $name
-     * @return ExternalModelRelationContract
      */
-    public function hasManyTrustupMedia(string $idsProperty, string $name = null): ExternalModelRelationContract;
+    public function hasManyTrustupMedia(string $idsProperty, ?string $name = null): ExternalModelRelationContract;
 }
