@@ -1,0 +1,4 @@
+[VERDICT: GO]
+
+## TL;DR
+Tests GREEN for slice-01.
